@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ===== SEO & Meta ===== -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Komil Hassan — Portfolio • Web Developer</title>
+  <meta name="description"
+    content="Portfolio of Komil Hassan — BS IT. Web development, projects, certifications and contact." />
+  <meta name="author" content="Komil Hassan" />
+  <meta name="keywords" content="Komil Hassan, BS IT, web developer, react, php, mysql, portfolio, cybersecurity" />
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Komil Hassan — Portfolio" />
+  <meta property="og:description" content="BS IT graduate. Web dev, projects, certifications and contact." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://source.unsplash.com/1200x630/?developer,code" />
+
+  <!-- ===== Styles & Fonts ===== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-1: #071022;
+      --bg-2: #071932;
+      --card: #0b1220;
+      --muted: #9fb4c9;
+      --accent-1: #06b6d4;
+      /* teal */
+      --accent-2: #7c3aed;
+      /* purple */
+      --accent-grad: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      --glass: rgba(255, 255, 255, 0.04);
+    }
+
+    [data-theme="light"] {
+      --bg-1: #f8fafc;
+      --bg-2: #eef2ff;
+      --card: #ffffff;
+      --muted: #475569;
+      --accent-1: #0284c7;
+      --accent-2: #7c3aed;
+      color-scheme: light;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      color: #e6eef8;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--accent-1);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ------------------------------
+       Navbar
+       ------------------------------ */
+    .navbar {
+      background: rgba(7, 10, 16, 0.45) !important;
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      transition: all .35s ease;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
+
+    .custom-navbar {
+      background: rgba(15, 23, 42, 0.55) !important;
+      backdrop-filter: blur(10px);
+      transition: background .4s ease, padding .25s ease, box-shadow .25s ease;
+    }
+
+    .custom-navbar.scrolled {
+      background: rgba(7, 10, 16, 0.94) !important;
+      box-shadow: 0 10px 40px rgba(2, 6, 23, 0.6);
+    }
+
+    .custom-navbar .brand {
+      font-size: 1.35rem;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .custom-navbar .nav-link {
+      color: #e6eef8 !important;
+      font-weight: 600;
+      position: relative;
+      margin: 0 6px;
+      transition: color .25s ease, transform .2s ease;
+    }
+
+    .custom-navbar .nav-link:hover {
+      color: var(--accent-1) !important;
+      transform: translateY(-2px);
+    }
+
+    .custom-navbar .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 3px;
+      background: var(--accent-1);
+      border-radius: 3px;
+      transition: width .32s ease;
+    }
+
+    .custom-navbar .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .custom-navbar .nav-link.active {
+      color: var(--accent-1) !important;
+    }
+
+    .navbar .dropdown-menu {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+    }
+
+    .navbar .dropdown-item:hover {
+      background: var(--accent-1);
+      color: #fff !important;
+    }
+
+    .navbar-toggler {
+      border: 0;
+      width: 44px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .navbar-toggler-icon {
+      filter: brightness(1.2) invert(1);
+    }
+
+    /* ------------------------------
+       Hero
+       ------------------------------ */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      padding: 80px 16px;
+    }
+
+    #particles-js {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .home-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 700;
+      color: var(--accent-1);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .btn-primary-custom {
+      background: var(--accent-grad);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.08);
+    }
+
+    .btn-outline-custom {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e6eef8;
+    }
+
+    /* ------------------------------
+       Layout & Cards
+       ------------------------------ */
+    section {
+      padding: 80px 0;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+    }
+
+    .card .card-body p,
+    .card .card-body li {
+      color: var(--muted);
+    }
+
+    .card-title {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--glass);
+      color: var(--muted);
+      margin-right: 8px;
+      font-size: 0.85rem;
+    }
+
+    /* Projects gallery */
+    .project-img {
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .project-card {
+      overflow: hidden;
+      transition: transform .35s, box-shadow .35s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(3, 22, 39, 0.6);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .project-tags .badge {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: .35rem .6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Modal styles */
+    .modal-content.bg-dark {
+      background: linear-gradient(180deg, rgba(11, 18, 32, 0.95), rgba(7, 12, 20, 0.95));
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .modal .btn-primary-custom {
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.08);
+    }
+
+    /* Certifications */
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 8px;
+    }
+
+    .cert-icon {
+      font-size: 40px;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cert-card p {
+      margin: 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Testimonials */
+    .testimonial {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      padding: 18px;
+      border-radius: 10px;
+    }
+
+    /* Blog / Articles */
+    .blog-card img {
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Resume embed */
+    .resume-frame {
+      width: 100%;
+      height: 520px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: #08101a;
+    }
+
+    /* Contact form */
+    .form-control,
+    .form-control:focus {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+
+    .form-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    /* utility */
+    .muted-sm {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .glow {
+      box-shadow: 0 6px 30px rgba(56, 189, 248, 0.06);
+    }
+
+    /* Accessibility focus */
+    a:focus,
+    button:focus,
+    input:focus,
+    textarea:focus {
+      outline: 3px solid rgba(56, 189, 248, 0.09);
+      outline-offset: 2px;
+    }
+
+    @media (max-width:768px) {
+      .project-img {
+        height: 160px;
+      }
+
+      .hero-sub {
+        font-size: 1rem;
+      }
+    }
+
+    /* ------------------------------
+       UI/UX Combined Section (Timeline + Principles)
+       ------------------------------ */
+    /* Gradient heading text */
+    .text-gradient {
+      background: linear-gradient(45deg, #ff6ec4, #7873f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Timeline (vertical stepper look) */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 3px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .timeline-step {
+      position: relative;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .timeline-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+      flex: 0 0 52px;
+    }
+
+    .timeline-content {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: transform .28s ease;
+    }
+
+    .timeline-content h5 {
+      margin-bottom: .35rem;
+      color: #fff;
+    }
+
+    .timeline-content p {
+      margin: 0;
+      color: #e6eef8;
+      opacity: 0.9;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.5);
+    }
+
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    }
+
+    .bg-gradient-success {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+
+    .bg-gradient-warning {
+      background: linear-gradient(135deg, #f59e0b, #fb923c);
+    }
+
+    .bg-gradient-danger {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+    }
+
+    .bg-gradient-info {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+    }
+
+    /* Principle cards (glass) */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+      padding: 28px 20px;
+      transition: all .28s ease;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-card h5 {
+      color: #fff;
+    }
+
+    .glass-card p {
+      color: #fff;
+      opacity: 0.9;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.6);
+    }
+
+    .hover-card i {
+      transition: transform .35s ease;
+    }
+
+    .hover-card:hover i {
+      transform: rotate(8deg) scale(1.14);
+    }
+
+    /* badges polished */
+    .badge-custom {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.14), rgba(124, 58, 237, 0.14));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: .35rem .6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .8rem;
+    }
+
+    /* override for UI/UX small text to be white (as requested) */
+    #uiux p {
+      color: #fff !important;
+      opacity: 0.92;
+    }
+
+    #uiux .lead {
+      color: #e6eef8 !important;
+      opacity: 0.9;
+    }
+
+    /* small responsive tweaks */
+    @media (max-width: 767px) {
+      .timeline {
+        padding-left: 1rem;
+        border-left: 4px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .timeline-step {
+        gap: .75rem;
+      }
+
+      .timeline-icon {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+      }
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <!-- ===== NAV ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-2 custom-navbar" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand brand" href="#">Komil Hassan</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">More</a>
+            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="moreDropdown">
+              <li><a class="dropdown-item" href="#achievements">Achievements</a></li>
+              <li><a class="dropdown-item" href="#resume">Resume</a></li>
+              <li><a class="dropdown-item" href="#blog">Blog</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-3">
+            <button id="themeToggle" class="btn btn-sm btn-outline-light" aria-pressed="false">Light</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header id="home">
+    <div id="particles-js"></div>
+    <div class="container home-inner text-center" data-aos="fade-up">
+      <p class="chip">Open to Work • Junior Web Developer</p>
+      <h1 class="hero-title mt-3">Hi — I'm <span style="color:white">Komil Hassan</span></h1>
+      <p class="hero-sub"> <span id="typed"></span> — building clean & usable web apps for real users.</p>
+      <div class="mt-4">
+        <a class="btn btn-primary-custom btn-lg me-2" href="#contact">Hire Me</a>
+        <a id="cvDownload" class="btn btn-outline-custom btn-lg me-2" href="Komil_Hassan_CV.pdf" download
+          target="_blank">
+          <i class="fa-solid fa-download me-2"></i> Download CV
+        </a>
+        <a class="btn btn-outline-light btn-lg" href="#projects">See Projects</a>
+      </div>
+      <div class="mt-5 muted-sm">Email: <a href="mailto:komilhassanbsit@gmail.com">amilokz1@gmail.com</a> • Phone: <span
+          class="text-info">+92 323 8559822</span></div>
+    </div>
+  </header>
+
+  <!-- ===== ABOUT & HIGHLIGHTS ===== -->
+  <section id="about" class="py-5 position-relative"
+    style="background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); overflow: hidden;">
+    <!-- Background glows -->
+    <div
+      style="position:absolute; top:-80px; left:-50px; width:250px; height:250px; background: radial-gradient(#38bdf8, transparent); border-radius:50%; filter: blur(120px); z-index:0;">
+    </div>
+    <div
+      style="position:absolute; bottom:-100px; right:-60px; width:300px; height:300px; background: radial-gradient(#9333ea, transparent); border-radius:50%; filter: blur(150px); z-index:0;">
+    </div>
+
+    <div class="container position-relative" data-aos="fade-up" style="z-index:1;">
+      <div class="row gy-5 align-items-stretch d-flex">
+
+        <!-- About Me Card -->
+        <div class="col-lg-6 d-flex" data-aos="fade-right">
+          <div class="card p-5 glass-card shadow-lg border-0 flex-fill">
+            <h2 class="card-title text-gradient fw-bold mb-4">About Me</h2>
+            <p class="muted-sm mb-4" style="line-height:1.6rem;">
+              I'm <span class="text-gradient">Komil Hassan</span>, a BS IT graduate with expertise in
+              <span class="text-gradient">Web & Mobile App Development</span>, networking, and cybersecurity.
+              Completed Diploma in IT & Web/Mobile App Development (1 year each) with 15+ certifications (Coursera,
+              Forage, UniAthena).
+              I specialize in building <span class="text-gradient">responsive, user-friendly web apps</span> using <span
+                class="text-gradient">HTML, CSS, Bootstrap, JS, React, PHP & MySQL</span>.
+            </p>
+
+            <h5 class="text-gradient mb-3">Skills</h5>
+            <div class="mb-2">
+              <div class="skill-name">React</div>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width:90%;"></div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="skill-name">PHP & MySQL</div>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width:85%;"></div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="skill-name">Firebase / API Integration</div>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width:70%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlights Card -->
+        <div class="col-lg-6 d-flex" data-aos="fade-left">
+          <div class="card p-5 glass-card shadow-lg border-0 flex-fill">
+            <h2 class="card-title text-gradient fw-bold mb-4">Highlights</h2>
+            <ul class="list-unstyled highlight-list">
+              <li><i class="fa-solid fa-circle-check me-2 text-gradient"></i>Final Year Project: <strong>Local
+                  E-Market</strong> (vendors list, customers buy)</li>
+              <li><i class="fa-solid fa-circle-check me-2 text-gradient"></i>15+ online certifications: Coursera,
+                Forage, UniAthena</li>
+              <li><i class="fa-solid fa-circle-check me-2 text-gradient"></i>English proficiency certificate + IELTS
+                prep</li>
+              <li><i class="fa-solid fa-circle-check me-2 text-gradient"></i>Comfortable with Git, GitHub, Linux
+                (basic), VMs</li>
+            </ul>
+            <div class="d-flex gap-3 mt-4 flex-wrap">
+              <a href="#certifications" class="btn btn-gradient btn-sm">See Certifications</a>
+              <a href="https://github.com/KomilHassan" target="_blank" class="btn btn-outline-light btn-sm"><i
+                  class="fa-brands fa-github me-1"></i>GitHub</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Custom CSS ===== -->
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(18px);
+      border-radius: 25px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5), 0 0 50px rgba(147, 51, 234, 0.4);
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, #38bdf8, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .muted-sm {
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    /* Skill bars */
+    .skill-name {
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .skill-bar {
+      background: rgba(255, 255, 255, 0.1);
+      height: 8px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #9333ea);
+      border-radius: 50px;
+      transform: translateX(-100%);
+      animation: fillSkill 1s forwards ease-in-out;
+    }
+
+    @keyframes fillSkill {
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    /* Highlight items animation */
+    .highlight-list li {
+      color: #fff;
+      font-size: 0.95rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: highlightFade 0.7s forwards;
+      margin-bottom: 12px;
+    }
+
+    .highlight-list li:nth-child(1) {
+      animation-delay: 0.2s;
+    }
+
+    .highlight-list li:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+
+    .highlight-list li:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    .highlight-list li:nth-child(4) {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes highlightFade {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Buttons */
+    .btn-gradient {
+      background: linear-gradient(90deg, #38bdf8, #9333ea);
+      color: #fff;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-gradient:hover {
+      opacity: 0.9;
+    }
+  </style>
+
+  <!-- ===== Skills Section ===== -->
+  <section id="skills" class="py-5 bg-dark text-light">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center fw-bold mb-5 text-gradient">Technical Skills</h2>
+
+      <div class="row g-4">
+        <!-- Frontend -->
+        <div class="col-md-4">
+          <div class="card glass-card text-center shadow-lg h-100">
+            <div class="card-body">
+              <i class="bi bi-code-slash display-4 text-info mb-3"></i>
+              <h5 class="fw-bold">Frontend Development</h5>
+              <p class="small">Building responsive, interactive UI</p>
+              <div class="progress mb-2" style="height: 8px;">
+                <div class="progress-bar bg-info" style="width: 90%;"></div>
+              </div>
+              <span class="badge bg-info m-1">HTML</span>
+              <span class="badge bg-info m-1">CSS</span>
+              <span class="badge bg-info m-1">JavaScript</span>
+              <span class="badge bg-info m-1">Bootstrap</span>
+              <span class="badge bg-info m-1">React</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="col-md-4">
+          <div class="card glass-card text-center shadow-lg h-100">
+            <div class="card-body">
+              <i class="bi bi-server display-4 text-warning mb-3"></i>
+              <h5 class="fw-bold">Backend Development</h5>
+              <p class="small">APIs & Database Integration</p>
+              <div class="progress mb-2" style="height: 8px;">
+                <div class="progress-bar bg-warning" style="width: 80%;"></div>
+              </div>
+              <span class="badge bg-warning text-dark m-1">Node.js</span>
+              <span class="badge bg-warning text-dark m-1">Express</span>
+              <span class="badge bg-warning text-dark m-1">MongoDB</span>
+              <span class="badge bg-warning text-dark m-1">MySQL</span>
+              <span class="badge bg-warning text-dark m-1">PHP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Others -->
+        <div class="col-md-4">
+          <div class="card glass-card text-center shadow-lg h-100">
+            <div class="card-body">
+              <i class="bi bi-shield-lock display-4 text-success mb-3"></i>
+              <h5 class="fw-bold">Other Skills</h5>
+              <p class="small">Security, Tools & Version Control</p>
+              <div class="progress mb-2" style="height: 8px;">
+                <div class="progress-bar bg-success" style="width: 70%;"></div>
+              </div>
+              <span class="badge bg-success m-1">Git/GitHub</span>
+              <span class="badge bg-success m-1">Linux</span>
+              <span class="badge bg-success m-1">Cybersecurity</span>
+              <span class="badge bg-success m-1">Docker</span>
+              <span class="badge bg-success m-1">Firebase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Glassmorphism + Hover Effect -->
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, #38bdf8, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+
+  <!-- ===== UI/UX Section (combined timeline + principles) ===== -->
+  <section id="uiux" class="py-5 bg-dark text-light position-relative overflow-hidden">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold display-5 text-gradient">UI/UX Process & Principles</h2>
+        <p class="lead text-muted">My approach to designing delightful, functional, and user-friendly experiences.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="timeline">
+            <div class="timeline-step" data-aos="fade-up" data-aos-delay="0">
+              <div class="timeline-icon bg-gradient-primary"><i class="bi bi-search"></i></div>
+              <div class="timeline-content glass-card">
+                <h5>Research & Empathy</h5>
+                <p>Understanding user needs, pain points, and behaviors through research and observation.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step" data-aos="fade-up" data-aos-delay="60">
+              <div class="timeline-icon bg-gradient-success"><i class="bi bi-pencil-square"></i></div>
+              <div class="timeline-content glass-card">
+                <h5>Wireframing</h5>
+                <p>Sketching low-fidelity layouts to visualize content structure and navigation flow.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step" data-aos="fade-up" data-aos-delay="120">
+              <div class="timeline-icon bg-gradient-warning"><i class="bi bi-ui-checks-grid"></i></div>
+              <div class="timeline-content glass-card">
+                <h5>Prototyping</h5>
+                <p>Building interactive mockups that demonstrate the functionality and interactions.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step" data-aos="fade-up" data-aos-delay="180">
+              <div class="timeline-icon bg-gradient-danger"><i class="bi bi-people"></i></div>
+              <div class="timeline-content glass-card">
+                <h5>User Testing</h5>
+                <p>Validating designs through usability tests and iterating based on feedback.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step" data-aos="fade-up" data-aos-delay="240">
+              <div class="timeline-icon bg-gradient-info"><i class="bi bi-award"></i></div>
+              <div class="timeline-content glass-card">
+                <h5>Delivery</h5>
+                <p>Polished final design with smooth interactions, accessibility, and developer handoff.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-5">
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+          <div class="glass-card h-100 text-center p-4 hover-card">
+            <i class="bi bi-magic fs-1 text-gradient"></i>
+            <h5 class="mt-3">Consistency</h5>
+            <p>Unified design patterns ensure seamless navigation and familiarity for users.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="360">
+          <div class="glass-card h-100 text-center p-4 hover-card">
+            <i class="bi bi-bounding-box-circles fs-1 text-gradient"></i>
+            <h5 class="mt-3">Accessibility</h5>
+            <p>Designs optimized for all — readable, inclusive, and easy to interact with.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="420">
+          <div class="glass-card h-100 text-center p-4 hover-card">
+            <i class="bi bi-lightning-charge-fill fs-1 text-gradient"></i>
+            <h5 class="mt-3">Performance</h5>
+            <p>Interfaces that load quickly and feel smooth without sacrificing aesthetics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS (gallery + modals) ===== -->
+  <section id="projects">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center mb-5">Projects</h2>
+      <div class="row g-4">
+
+        <!-- ===== NEW PROJECTS ===== -->
+
+        <!-- SoulSync AI -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="sss.jpg" alt="SoulSync AI">
+            <div class="card-body">
+              <h5 class="card-title">SoulSync AI</h5>
+              <p class="card-text">AI-powered assistant for chatting, productivity, and smart task management. Built
+                using React, Node.js, and OpenAI APIs.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">React</span>
+                  <span class="badge-custom">Node.js</span>
+                  <span class="badge-custom">AI API</span>
+                </div>
+                <div>
+                  <a class="btn btn-sm btn-outline-light me-2" href="#" target="_blank"><i
+                      class="fa-brands fa-github"></i></a>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj5Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FlexiPDF -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="flexipdf.jpeg" alt="FlexiPDF">
+            <div class="card-body">
+              <h5 class="card-title">FlexiPDF</h5>
+              <p class="card-text">Full-stack web app that converts, edits, and manages PDFs using a futuristic React
+                frontend and Flask backend with AI tools.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">React</span>
+                  <span class="badge-custom">Flask</span>
+                  <span class="badge-custom">AI</span>
+                </div>
+                <div>
+                  <a class="btn btn-sm btn-outline-light me-2" href="#" target="_blank"><i
+                      class="fa-brands fa-github"></i></a>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj6Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- React Full-Stack App -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="reactfullstackapp.jpeg" alt="React Full-Stack App">
+            <div class="card-body">
+              <h5 class="card-title">React Full-Stack App</h5>
+              <p class="card-text">A complete MERN application featuring CRUD operations, JWT authentication, and a
+                responsive admin dashboard.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">MongoDB</span>
+                  <span class="badge-custom">Express</span>
+                  <span class="badge-custom">React</span>
+                  <span class="badge-custom">Node.js</span>
+                </div>
+                <div>
+                  <a class="btn btn-sm btn-outline-light me-2" href="#" target="_blank"><i
+                      class="fa-brands fa-github"></i></a>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj7Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EchoWorld -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="echoworld.jpeg" alt="EchoWorld">
+            <div class="card-body">
+              <h5 class="card-title">EchoWorld</h5>
+              <p class="card-text">A real-time social platform where users share thoughts globally. Built with Next.js
+                and MongoDB, featuring live chat and modern UI.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">Next.js</span>
+                  <span class="badge-custom">MongoDB</span>
+                  <span class="badge-custom">WebSocket</span>
+                </div>
+                <div>
+                  <a class="btn btn-sm btn-outline-light me-2" href="#" target="_blank"><i
+                      class="fa-brands fa-github"></i></a>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj8Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local E-Market -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="ecommerce_web.jpeg" alt="Local E-Market">
+            <div class="card-body">
+              <h5 class="card-title">Local E-Market</h5>
+              <p class="card-text">Local e-commerce platform where vendors list products and customers buy online. Built
+                with HTML/CSS, Bootstrap, React, PHP & MySQL.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">React</span>
+                  <span class="badge-custom">PHP</span>
+                  <span class="badge-custom">MySQL</span>
+                </div>
+                <div>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj1Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- To-Do App -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="todoapp.jpeg" alt="To-Do App">
+            <div class="card-body">
+              <h5 class="card-title">To-Do App</h5>
+              <p class="card-text">Task manager for quick CRUD operations, local persistence and keyboard-friendly UX.
+                Built with vanilla JS & localStorage.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">JavaScript</span>
+                  <span class="badge-custom">HTML</span>
+                  <span class="badge-custom">CSS</span>
+                </div>
+                <div>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj2Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portfolio Website -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="portfolio.jpeg" alt="Portfolio Website">
+            <div class="card-body">
+              <h5 class="card-title">Portfolio Website</h5>
+              <p class="card-text">Personal portfolio site with project showcase, contact form and resume download.
+                Built using Bootstrap & custom CSS.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">Bootstrap</span>
+                  <span class="badge-custom">CSS</span>
+                </div>
+                <div>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj3Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather App -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="weatherapp.jpeg" alt="Weather App">
+            <div class="card-body">
+              <h5 class="card-title">Weather App</h5>
+              <p class="card-text">Weather app using public API to show current forecast. Demonstrates API integration &
+                UI state management.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">JS</span>
+                  <span class="badge-custom">API</span>
+                </div>
+                <div>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj4Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Figma 3D Project 1 -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="figma 3dpro1.jpeg" alt="3D Figma Project 1">
+            <div class="card-body">
+              <h5 class="card-title">3D Figma Project 1</h5>
+              <p class="card-text">A 3D interactive landing page prototype built in Figma, enhanced with Spline 3D and
+                animated with Anima for realistic motion.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">Figma</span>
+                  <span class="badge-custom">Spline</span>
+                  <span class="badge-custom">Anima</span>
+                </div>
+                <div>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj9Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Figma 3D Project 2 -->
+        <div class="col-md-6">
+          <div class="project-card card h-100">
+            <img class="project-img" src="figma 3dpro2.jpeg" alt="3D Figma Project 2">
+            <div class="card-body">
+              <h5 class="card-title">3D Figma Project 2</h5>
+              <p class="card-text">Another creative 3D concept website using Figma and Spline integration. Animated
+                transitions through Anima plugin.</p>
+              <div class="project-meta">
+                <div class="project-tags">
+                  <span class="badge-custom">Figma</span>
+                  <span class="badge-custom">Spline</span>
+                  <span class="badge-custom">Anima</span>
+                </div>
+                <div>
+                  <button class="btn btn-sm btn-primary-custom" data-bs-toggle="modal"
+                    data-bs-target="#proj10Modal">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== MODALS for all 10 projects ===== -->
+    <!-- ===== PROJECT MODALS (1–10) ===== -->
+
+    <!-- 1. Local E-Market Modal -->
+    <div class="modal fade" id="proj1Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">Local E-Market — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="ecommerce_web.jpeg" class="img-fluid rounded" alt="Local E-Market">
+              </div>
+              <div class="col-md-6">
+                <p>Local online marketplace connecting nearby vendors and buyers. Features product search, cart, and
+                  order management.</p>
+                <h6>Features</h6>
+                <ul>
+                  <li>Vendor product listing</li>
+                  <li>Shopping cart & checkout</li>
+                  <li>Admin dashboard</li>
+                </ul>
+                <div class="mt-3">
+                  <a class="btn btn-primary-custom me-2" href="#"><i class="fa-brands fa-github"></i> View Code</a>
+                  <a class="btn btn-outline-light" href="#">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. To-Do App Modal -->
+    <div class="modal fade" id="proj2Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">To-Do App — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="todoapp.jpeg" class="img-fluid rounded" alt="To-Do App">
+              </div>
+              <div class="col-md-6">
+                <p>Lightweight daily task manager built with vanilla JavaScript. Tasks are stored locally for offline
+                  access.</p>
+                <h6>Features</h6>
+                <ul>
+                  <li>CRUD operations for tasks</li>
+                  <li>LocalStorage data saving</li>
+                  <li>Keyboard shortcuts for productivity</li>
+                </ul>
+                <div class="mt-3">
+                  <a class="btn btn-primary-custom me-2" href="#"><i class="fa-brands fa-github"></i> View Code</a>
+                  <a class="btn btn-outline-light" href="#">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Portfolio Website Modal -->
+    <div class="modal fade" id="proj3Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">Portfolio Website — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="portfolio.jpeg" class="img-fluid rounded" alt="Portfolio">
+              </div>
+              <div class="col-md-6">
+                <p>Modern personal portfolio highlighting my web projects, contact form, and resume access. Fully
+                  responsive with custom animations.</p>
+                <h6>Features</h6>
+                <ul>
+                  <li>Modern Bootstrap layout</li>
+                  <li>Contact form with validation</li>
+                  <li>Downloadable resume</li>
+                </ul>
+                <div class="mt-3">
+                  <a class="btn btn-primary-custom me-2" href="#"><i class="fa-brands fa-github"></i> View Code</a>
+                  <a class="btn btn-outline-light" href="#">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Weather App Modal -->
+    <div class="modal fade" id="proj4Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">Weather App — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="weatherapp.jpeg" class="img-fluid rounded" alt="Weather App">
+              </div>
+              <div class="col-md-6">
+                <p>Interactive weather app fetching live forecast data via OpenWeather API. Includes city search and
+                  temperature toggle.</p>
+                <h6>Features</h6>
+                <ul>
+                  <li>Live weather updates</li>
+                  <li>Search by city</li>
+                  <li>Clean minimal UI</li>
+                </ul>
+                <div class="mt-3">
+                  <a class="btn btn-primary-custom me-2" href="#"><i class="fa-brands fa-github"></i> View Code</a>
+                  <a class="btn btn-outline-light" href="#">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. SoulSync AI Modal -->
+    <div class="modal fade" id="proj5Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">SoulSync AI — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="sss.jpg" class="img-fluid rounded" alt="SoulSync AI">
+              </div>
+              <div class="col-md-6">
+                <p>AI chatbot and productivity companion integrating OpenAI APIs for chatting, summarizing, and
+                  note-taking.</p>
+                <h6>Features</h6>
+                <ul>
+                  <li>ChatGPT-style interface</li>
+                  <li>Task manager with AI help</li>
+                  <li>Dark/Light mode toggle</li>
+                </ul>
+                <div class="mt-3">
+                  <a class="btn btn-primary-custom me-2" href="#"><i class="fa-brands fa-github"></i> View Code</a>
+                  <a class="btn btn-outline-light" href="#">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. FlexiPDF Modal -->
+    <div class="modal fade" id="proj6Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">FlexiPDF — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="flexipdf.jpeg" class="img-fluid rounded" alt="FlexiPDF">
+              </div>
+              <div class="col-md-6">
+                <p>Full-stack PDF toolkit built with React and Flask, offering file conversions, summarization, and
+                  AI-powered editing.</p>
+                <h6>Features</h6>
+                <ul>
+                  <li>PDF ↔ Word conversion</li>
+                  <li>AI content analyzer</li>
+                  <li>Local + cloud file management</li>
+                </ul>
+                <div class="mt-3">
+                  <a class="btn btn-primary-custom me-2" href="#"><i class="fa-brands fa-github"></i> View Code</a>
+                  <a class="btn btn-outline-light" href="#">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. React Full-Stack Modal -->
+    <div class="modal fade" id="proj7Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">React Full-Stack App — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="reactfullstackapp.jpeg" class="img-fluid rounded" alt="React Full-Stack">
+              </div>
+              <div class="col-md-6">
+                <p>MERN-based CRUD app with authentication and admin dashboard — showing API, data flow, and state
+                  management.</p>
+                <h6>Features</h6>
+                <ul>
+                  <li>JWT authentication</li>
+                  <li>Dynamic admin panel</li>
+                  <li>Full REST API integration</li>
+                </ul>
+                <div class="mt-3">
+                  <a class="btn btn-primary-custom me-2" href="#"><i class="fa-brands fa-github"></i> View Code</a>
+                  <a class="btn btn-outline-light" href="#">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. EchoWorld Modal -->
+    <div class="modal fade" id="proj8Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">EchoWorld — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="echoworld.jpeg" class="img-fluid rounded" alt="EchoWorld">
+              </div>
+              <div class="col-md-6">
+                <p>Next.js-based real-time social media concept allowing global sharing, chat, and profile management.
+                </p>
+                <h6>Features</h6>
+                <ul>
+                  <li>Real-time chat & posts</li>
+                  <li>User profiles & login</li>
+                  <li>Responsive layout</li>
+                </ul>
+                <div class="mt-3">
+                  <a class="btn btn-primary-custom me-2" href="#"><i class="fa-brands fa-github"></i> View Code</a>
+                  <a class="btn btn-outline-light" href="#">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. 3D Figma Project 1 Modal -->
+    <div class="modal fade" id="proj9Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">3D Figma Project 1 — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="figma 3dpro1.jpeg" class="img-fluid rounded" alt="3D Figma Project 1">
+              </div>
+              <div class="col-md-6">
+                <p>Interactive 3D landing page built in Figma, with Spline for realistic 3D assets and Anima for
+                  micro-animations.</p>
+                <h6>Features</h6>
+                <ul>
+                  <li>3D modeling integration via Spline</li>
+                  <li>Animated transitions with Anima</li>
+                  <li>Modern glassmorphism theme</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. 3D Figma Project 2 Modal -->
+    <div class="modal fade" id="proj10Modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">3D Figma Project 2 — Details</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <img src="figma 3dpro2.jpeg" class="img-fluid rounded" alt="3D Figma Project 2">
+              </div>
+              <div class="col-md-6">
+                <p>Experimental 3D web concept built with Figma & Spline, featuring rotating 3D elements and fluid
+                  motion via Anima plugin.</p>
+                <h6>Features</h6>
+                <ul>
+                  <li>Realistic 3D depth effect</li>
+                  <li>Responsive animated layout</li>
+                  <li>Custom interactive UI</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ===== CERTIFICATIONS ===== -->
+  <section id="certifications">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center mb-5">Certifications & Training</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card cert-card h-100 text-center">
+            <i class="fa-solid fa-graduation-cap cert-icon"></i>
+            <h6 class="fw-bold">Diploma in Information Technology (DIT)</h6>
+            <p>1 Year — Physical</p>
+            <a class="btn btn-sm btn-outline-light" href="#" target="_blank">View</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card cert-card h-100 text-center">
+            <i class="fa-solid fa-laptop-code cert-icon"></i>
+            <h6 class="fw-bold">Web & Mobile App Development</h6>
+            <p>1 Year — Physical</p>
+            <a class="btn btn-sm btn-outline-light" href="#" target="_blank">View</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card cert-card h-100 text-center">
+            <i class="fa-solid fa-certificate cert-icon"></i>
+            <h6 class="fw-bold">Coursera & Forage</h6>
+            <p>Full-Stack, Git, Node.js, React, Project Management</p>
+            <a class="btn btn-sm btn-outline-light" href="#" target="_blank">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS / ACHIEVEMENTS ===== -->
+  <section id="testimonials">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center mb-4">Testimonials & Achievements</h2>
+      <div class="row g-3 justify-content-center">
+        <div class="col-md-6">
+          <div class="testimonial card p-3">
+            <p class="muted-sm">“Komil delivered the e-market demo quickly and with clean code. Communication was
+              great.”</p>
+            <div class="d-flex align-items-center mt-3">
+              <div class="me-3">
+                <div
+                  style="width:48px;height:48px;border-radius:50%;background:#1f2937;display:grid;place-items:center;color:#fff">
+                  AA</div>
+              </div>
+              <div>
+                <strong>Ali Ahmed</strong><br><span class="muted-sm">Client — Local Shop</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="testimonial card p-3">
+            <p class="muted-sm">“Completed 15+ certifications and delivered a professional final-year project.
+              Demonstrates fast learning.”</p>
+            <div class="d-flex align-items-center mt-3">
+              <div class="me-3">
+                <div
+                  style="width:48px;height:48px;border-radius:50%;background:#1f2937;display:grid;place-items:center;color:#fff">
+                  PT</div>
+              </div>
+              <div>
+                <strong>Prof. Tariq</strong><br><span class="muted-sm">Supervisor — UAP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG / ARTICLES ===== -->
+  <section id="blog">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center mb-4">Articles</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card blog-card p-0">
+            <img src="img 1.jpg" class="img-fluid" alt="blog">
+            <div class="card-body">
+              <h5 class="card-title">How I Built My E-Market Project</h5>
+              <p class="muted-sm">Step-by-step notes on stack choice, authentication and lessons learned.</p>
+              <a class="btn btn-sm btn-outline-light" href="#">Read</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card blog-card p-0">
+            <img src="js5tips.jpg" class="img-fluid" alt="blog">
+            <div class="card-body">
+              <h5 class="card-title">5 JavaScript Tips for Beginners</h5>
+              <p class="muted-sm">Small patterns that make your JS code cleaner and easier to debug.</p>
+              <a class="btn btn-sm btn-outline-light" href="#">Read</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card blog-card p-0">
+            <img src="img 2.jpg" class="img-fluid" alt="blog">
+            <div class="card-body">
+              <h5 class="card-title">UI/UX Basics I Use</h5>
+              <p class="muted-sm">Simple UI decisions that improve conversion and user retention.</p>
+              <a class="btn btn-sm btn-outline-light" href="#">Read</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Resume Section ===== -->
+  <section id="resume" class="py-5 bg-dark text-light">
+    <div class="container text-center" data-aos="fade-up">
+      <h2 class="mb-4 fw-bold text-gradient">My Resume</h2>
+      <p class="mb-4">Click below to preview or download my CV.</p>
+
+      <div class="card glass-card mx-auto shadow-lg" style="max-width: 500px;">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">Komil Hassan — BS IT</h5>
+          <p class="card-text">Full-Stack Web Developer | Cybersecurity Learner</p>
+
+          <!-- Buttons -->
+          <div class="d-flex justify-content-center gap-3 mt-3">
+            <!-- Preview Button -->
+            <button class="btn btn-info px-4" data-bs-toggle="modal" data-bs-target="#cvModal">
+              <i class="bi bi-eye me-2"></i> Preview CV
+            </button>
+
+            <!-- Download Button -->
+            <a href="Komil_Hassan_CV.pdf" download class="btn btn-success px-4">
+              <i class="bi bi-download me-2"></i> Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CV Preview Modal ===== -->
+  <div class="modal fade" id="cvModal" tabindex="-1" aria-labelledby="cvModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content glass-card text-light">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="cvModalLabel">Resume Preview</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Embedded PDF -->
+          <iframe src="Komil_Hassan_CV.pdf" width="100%" height="600px" style="border:none;"></iframe>
+        </div>
+        <div class="modal-footer border-0">
+          <a href="Komil_Hassan_CV.pdf" download class="btn btn-success">
+            <i class="bi bi-download me-2"></i> Download CV
+          </a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glassmorphism CSS -->
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, #38bdf8, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center mb-4">Contact Me</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <div class="card p-3">
+            <form id="contactForm">
+              <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input id="name" name="from_name" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" name="from_email" type="email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" rows="5" class="form-control" required></textarea>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div id="formNotice" class="muted-sm"></div>
+                <div>
+                  <button type="submit" class="btn btn-primary-custom">Send Message</button>
+                </div>
+              </div>
+            </form>
+
+            <hr style="border-color: rgba(255,255,255,0.03)">
+
+            <div class="muted-sm">
+              <p><i class="fa-solid fa-envelope"></i> <strong class="text-white">amilokz1@gmail.com</strong></p>
+              <p><i class="fa-solid fa-phone"></i> <strong class="text-info">+92 323 8559822</strong></p>
+              <p><i class="fa-brands fa-github"></i> <a href="https://github.com/KomilHassan"
+                  target="_blank">github.com/KomilHassan</a></p>
+              <p><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/komilhassan"
+                  target="_blank">linkedin.com/in/komilhassan</a></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> Komil Hassan • Built with HTML, CSS & JS • <span class="muted-sm">Designed for
+          clarity</span></small>
+    </div>
+  </footer>
+
+  <!-- ===== Core Libraries (deferred for performance) ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+
+  <!-- EmailJS SDK (for contact form) -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js" defer></script>
+
+  <!-- ===== Clean & Optimized Custom JS ===== -->
+  <script>
+    // Wait for DOMContentLoaded to make sure deferred scripts are parsed
+    window.addEventListener('DOMContentLoaded', () => {
+      // year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Theme toggle + persistence
+      const themeBtn = document.getElementById('themeToggle');
+      const setTheme = (theme) => {
+        document.body.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+        if (themeBtn) themeBtn.textContent = theme === 'light' ? 'Dark' : 'Light';
+      };
+      const savedTheme = localStorage.getItem('siteTheme') || 'dark';
+      setTheme(savedTheme);
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const newTheme = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          setTheme(newTheme);
+          localStorage.setItem('siteTheme', newTheme);
+        });
+      }
+
+      // Typed.js
+      if (window.Typed) {
+        new Typed("#typed", {
+          strings: ["BS IT Graduate", "Web Developer", "Full-Stack Enthusiast", "Cybersecurity Learner"],
+          typeSpeed: 50, backSpeed: 30, loop: true
+        });
+      }
+
+      // Particles.js
+      if (window.particlesJS) {
+        particlesJS("particles-js", {
+          particles: {
+            number: { value: 60 },
+            color: { value: "#38bdf8" },
+            shape: { type: "circle" },
+            size: { value: 3 },
+            opacity: { value: 0.6 },
+            line_linked: { enable: true, distance: 150, color: "#38bdf8", opacity: 0.07, width: 1 },
+            move: { speed: 2 }
+          }
+        });
+      }
+
+      // AOS
+      if (window.AOS) AOS.init({ duration: 700, once: true });
+
+      // EmailJS (replace with your public key)
+      if (window.emailjs) {
+        try { emailjs.init("YOUR_EMAILJS_USER_ID"); } catch (e) { /* ignore until configured */ }
+      }
+
+      // Contact form
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const notice = document.getElementById('formNotice');
+          notice.textContent = 'Sending...';
+          const templateParams = {
+            from_name: document.getElementById('name').value,
+            from_email: document.getElementById('email').value,
+            message: document.getElementById('message').value
+          };
+          if (window.emailjs) {
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+              .then(() => { notice.textContent = 'Message sent — thank you!'; contactForm.reset(); })
+              .catch(err => { console.error('EmailJS error:', err); notice.textContent = 'Unable to send — please email komilhassanbsit@gmail.com directly.'; });
+          } else {
+            notice.textContent = 'Email service not loaded — please email komilhassanbsit@gmail.com directly.';
+          }
+        });
+      }
+
+      // Modal focus fix for accessibility
+      document.querySelectorAll('.modal').forEach(m => m.addEventListener('shown.bs.modal', ev => {
+        ev.target.querySelector('button, a, input')?.focus();
+      }));
+
+      // Navbar scroll behavior (shrink/add shadow)
+      const navbar = document.getElementById('mainNavbar');
+      const handleNavbarScroll = () => {
+        if (window.scrollY > 60) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled');
+      };
+      handleNavbarScroll();
+      window.addEventListener('scroll', handleNavbarScroll);
+
+      // Smooth scroll + collapse on click (handles mobile collapse)
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function (e) {
+          if (this.hash && document.querySelector(this.hash)) {
+            e.preventDefault();
+            const target = document.querySelector(this.hash);
+            const yOffset = -70; // navbar offset
+            const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+            // close mobile nav
+            const bsCollapse = document.querySelector('.navbar-collapse');
+            if (bsCollapse && bsCollapse.classList.contains('show')) new bootstrap.Collapse(bsCollapse).hide();
+          }
+        });
+      });
+
+      // Active link highlight on scroll
+      const sections = document.querySelectorAll("section, header");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const updateActiveLink = () => {
+        let current = "";
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 120;
+          if (window.scrollY >= sectionTop) current = section.getAttribute("id");
+        });
+        navLinks.forEach(link => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === "#" + current) link.classList.add("active");
+        });
+      };
+      updateActiveLink();
+      window.addEventListener('scroll', updateActiveLink);
+
+    }); // DOMContentLoaded end
+  </script>
+
+  <!-- ===== Notes =====
+    • Replace EmailJS placeholders: YOUR_EMAILJS_USER_ID, YOUR_SERVICE_ID, YOUR_TEMPLATE_ID
+   
+
+ 
+</body>
+</html>
